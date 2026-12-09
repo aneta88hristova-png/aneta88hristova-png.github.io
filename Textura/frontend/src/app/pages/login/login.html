@@ -1,0 +1,28 @@
+<section class="auth-form">
+  <h1>{{ 'LOGIN.TITLE' | translate }}</h1>
+
+  <form (ngSubmit)="onSubmit()">
+    <label>
+      {{ 'AUTH.EMAIL' | translate }}
+      <input type="email" [(ngModel)]="email" name="email" required />
+    </label>
+
+    <label>
+      {{ 'AUTH.PASSWORD' | translate }}
+      <input type="password" [(ngModel)]="password" name="password" required />
+    </label>
+
+@if (error()) {
+  <p class="error">{{ error()! | translate }}</p>
+}
+
+    <button type="submit" [disabled]="loading()">
+      {{ loading() ? ('AUTH.LOADING' | translate) : ('NAV.LOGIN' | translate) }}
+    </button>
+  </form>
+
+  <p class="switch">
+    {{ 'AUTH.NO_ACCOUNT' | translate }}
+    <a routerLink="/register">{{ 'NAV.REGISTER' | translate }}</a>
+  </p>
+</section>

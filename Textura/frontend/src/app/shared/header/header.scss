@@ -22,11 +22,29 @@
   .nav {
     display: flex;
     gap: 1.5rem;
+    align-items: center;
 
     a {
       color: #ddd;
       text-decoration: none;
-      &:hover { color: #fff; }
+      &:hover {
+        color: #fff;
+      }
+    }
+
+    .logout-btn {
+      background: transparent;
+      border: 1px solid #555;
+      color: #ddd;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+
+      &:hover {
+        background: #333;
+        color: #fff;
+      }
     }
   }
 

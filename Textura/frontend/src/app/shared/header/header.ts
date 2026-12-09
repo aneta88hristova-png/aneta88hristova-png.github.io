@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { RouterLink } from '@angular/router';
+import { AuthService } from '../../core/services/auth.service';
 
 @Component({
   selector: 'app-header',
@@ -10,6 +11,7 @@ import { RouterLink } from '@angular/router';
 })
 export class HeaderComponent {
   private translate = inject(TranslateService);
+  auth = inject(AuthService);
 
   get currentLang(): string {
     return this.translate.currentLang() ?? 'sv';

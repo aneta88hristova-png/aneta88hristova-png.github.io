@@ -1,0 +1,12 @@
+<section class="profile">
+  <h1>{{ 'PROFILE.TITLE' | translate }}</h1>
+
+  @if (auth.currentUser(); as user) {
+    <div class="card">
+      <p><strong>{{ 'AUTH.NAME' | translate }}:</strong> {{ user.name }}</p>
+      <p><strong>{{ 'AUTH.EMAIL' | translate }}:</strong> {{ user.email }}</p>
+      <p><strong>ID:</strong> {{ user.id }}</p>
+    </div>
+    <button (click)="logout()">{{ 'AUTH.LOGOUT' | translate }}</button>
+  }
+</section>

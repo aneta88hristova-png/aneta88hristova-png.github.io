@@ -21,5 +21,30 @@
   "LANGUAGE": {
     "SV": "Swedish",
     "EN": "English"
+  },
+  "AUTH": {
+    "EMAIL": "Email",
+    "PASSWORD": "Password",
+    "CONFIRM_PASSWORD": "Confirm password",
+    "NAME": "Name",
+    "LOGOUT": "Log out",
+    "LOADING": "Loading...",
+    "NO_ACCOUNT": "Don't have an account?",
+    "HAVE_ACCOUNT": "Already have an account?"
+  },
+  "LOGIN": {
+    "TITLE": "Log in",
+    "FAILED": "Login failed"
+  },
+  "REGISTER": {
+    "TITLE": "Create account",
+    "FAILED": "Registration failed",
+    "PASSWORD_MISMATCH": "Passwords do not match",
+    "NAME_TOO_SHORT": "Name must be at least 2 characters",
+    "PASSWORD_TOO_SHORT": "Password must be at least 8 characters",
+    "PASSWORD_NEEDS_NUMBER": "Password must contain at least one number"
+  },
+  "PROFILE": {
+    "TITLE": "My profile"
   }
 }

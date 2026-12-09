@@ -21,5 +21,30 @@
   "LANGUAGE": {
     "SV": "Svenska",
     "EN": "Engelska"
+  },
+  "AUTH": {
+    "EMAIL": "E-post",
+    "PASSWORD": "Lösenord",
+    "CONFIRM_PASSWORD": "Bekräfta lösenord",
+    "NAME": "Namn",
+    "LOGOUT": "Logga ut",
+    "LOADING": "Laddar...",
+    "NO_ACCOUNT": "Har du inget konto?",
+    "HAVE_ACCOUNT": "Har du redan ett konto?"
+  },
+  "LOGIN": {
+    "TITLE": "Logga in",
+    "FAILED": "Inloggning misslyckades"
+  },
+  "REGISTER": {
+    "TITLE": "Skapa konto",
+    "FAILED": "Registrering misslyckades",
+    "PASSWORD_MISMATCH": "Lösenorden matchar inte",
+    "NAME_TOO_SHORT": "Namnet måste vara minst 2 tecken",
+    "PASSWORD_TOO_SHORT": "Lösenordet måste vara minst 8 tecken",
+    "PASSWORD_NEEDS_NUMBER": "Lösenordet måste innehålla minst en siffra"
+  },
+  "PROFILE": {
+    "TITLE": "Min profil"
   }
 }
