@@ -1,0 +1,24 @@
+# docker-compose.yml
+# Beskriver alla containrar för Textura.
+# Just nu: EN PostgreSQL-databas som alla services delar på (förenklad start).
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: textura-db
+    environment:
+      POSTGRES_USER: textura_user
+      POSTGRES_PASSWORD: textura_password_dev
+      POSTGRES_DB: textura_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - textura_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U textura_user -d textura_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  textura_db_data:

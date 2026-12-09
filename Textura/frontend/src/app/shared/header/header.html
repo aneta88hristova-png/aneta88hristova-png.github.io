@@ -1,0 +1,27 @@
+<header class="header">
+  <div class="logo">
+    <a routerLink="/">{{ 'APP.TITLE' | translate }}</a>
+    <span class="tagline">{{ 'APP.TAGLINE' | translate }}</span>
+  </div>
+
+  <nav class="nav">
+    <a routerLink="/">{{ 'NAV.HOME' | translate }}</a>
+    <a routerLink="/paintings">{{ 'NAV.PAINTINGS' | translate }}</a>
+    <a routerLink="/contact">{{ 'NAV.CONTACT' | translate }}</a>
+    <a routerLink="/login">{{ 'NAV.LOGIN' | translate }}</a>
+    <a routerLink="/register">{{ 'NAV.REGISTER' | translate }}</a>
+  </nav>
+
+  <div class="lang-switch">
+    <button
+      [class.active]="currentLang === 'sv'"
+      (click)="switchLanguage('sv')">
+      SV
+    </button>
+    <button
+      [class.active]="currentLang === 'en'"
+      (click)="switchLanguage('en')">
+      EN
+    </button>
+  </div>
+</header>

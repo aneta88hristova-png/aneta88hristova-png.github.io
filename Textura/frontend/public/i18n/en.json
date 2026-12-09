@@ -1,0 +1,25 @@
+{
+  "APP": {
+    "TITLE": "Textura",
+    "TAGLINE": "Art that touches"
+  },
+  "NAV": {
+    "HOME": "Home",
+    "PAINTINGS": "Paintings",
+    "ABOUT": "About",
+    "CONTACT": "Contact",
+    "LOGIN": "Log in",
+    "REGISTER": "Register"
+  },
+  "HOME": {
+    "WELCOME": "Welcome to Textura",
+    "INTRO": "Explore and buy unique paintings."
+  },
+  "FOOTER": {
+    "RIGHTS": "All rights reserved"
+  },
+  "LANGUAGE": {
+    "SV": "Swedish",
+    "EN": "English"
+  }
+}

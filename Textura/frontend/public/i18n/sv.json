@@ -1,0 +1,25 @@
+{
+  "APP": {
+    "TITLE": "Textura",
+    "TAGLINE": "Konst som berör"
+  },
+  "NAV": {
+    "HOME": "Hem",
+    "PAINTINGS": "Målningar",
+    "ABOUT": "Om mig",
+    "CONTACT": "Kontakt",
+    "LOGIN": "Logga in",
+    "REGISTER": "Registrera"
+  },
+  "HOME": {
+    "WELCOME": "Välkommen till Textura",
+    "INTRO": "Utforska och köp unika målningar."
+  },
+  "FOOTER": {
+    "RIGHTS": "Alla rättigheter förbehållna"
+  },
+  "LANGUAGE": {
+    "SV": "Svenska",
+    "EN": "Engelska"
+  }
+}

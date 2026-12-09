@@ -1,0 +1,51 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: #1a1a1a;
+  color: #fff;
+
+  .logo a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+
+  .tagline {
+    display: block;
+    font-size: 0.8rem;
+    color: #aaa;
+  }
+
+  .nav {
+    display: flex;
+    gap: 1.5rem;
+
+    a {
+      color: #ddd;
+      text-decoration: none;
+      &:hover { color: #fff; }
+    }
+  }
+
+  .lang-switch {
+    display: flex;
+    gap: 0.25rem;
+
+    button {
+      background: transparent;
+      border: 1px solid #555;
+      color: #ddd;
+      padding: 0.25rem 0.5rem;
+      cursor: pointer;
+      border-radius: 4px;
+
+      &.active {
+        background: #fff;
+        color: #1a1a1a;
+      }
+    }
+  }
+}
