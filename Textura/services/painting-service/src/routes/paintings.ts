@@ -3,6 +3,8 @@ import { z } from "zod";
 import { pool } from "../db.js";
 import { requireAuth, AuthRequest } from "../middleware/auth.js";
 import { upload, processAndSaveImage } from "../upload.js";
+import path from "path";
+import fs from "fs/promises";
 
 const router = Router();
 
@@ -110,6 +112,8 @@ router.put(
         return res.status(403).json({ error: "Not your painting" });
       }
 
+      const oldImageFilename = ownerCheck.rows[0].image_filename;
+
       const fields: string[] = [];
       const values: any[] = [];
       let i = 1;
@@ -125,6 +129,23 @@ router.put(
         );
         fields.push(`image_filename = $${i++}`);
         values.push(newBaseName);
+
+        // Radera gamla bilder
+        if (oldImageFilename) {
+          const uploadDir = process.env.UPLOAD_DIR || "./uploads";
+          const sizes = ["original", "large", "thumb"];
+          for (const size of sizes) {
+            const filePath = path.join(
+              uploadDir,
+              `${oldImageFilename}-${size}.jpg`,
+            );
+            try {
+              await fs.unlink(filePath);
+            } catch {
+              // Filen kanske inte finns – ignorera
+            }
+          }
+        }
       }
 
       fields.push(`updated_at = CURRENT_TIMESTAMP`);
@@ -143,10 +164,11 @@ router.put(
   },
 );
 
+// DELETE /api/paintings/:id (bara ägaren) – raderar även bilderna
 router.delete("/:id", requireAuth, async (req: AuthRequest, res) => {
   try {
     const ownerCheck = await pool.query(
-      "SELECT user_id FROM paintings WHERE id = $1",
+      "SELECT user_id, image_filename FROM paintings WHERE id = $1",
       [req.params.id],
     );
     if (ownerCheck.rows.length === 0) {
@@ -154,6 +176,22 @@ router.delete("/:id", requireAuth, async (req: AuthRequest, res) => {
     }
     if (ownerCheck.rows[0].user_id !== req.userId) {
       return res.status(403).json({ error: "Not your painting" });
+    }
+
+    const imageFilename = ownerCheck.rows[0].image_filename;
+
+    // Radera bilderna från uploads/ (original, large, thumb)
+    if (imageFilename) {
+      const uploadDir = process.env.UPLOAD_DIR || "./uploads";
+      const sizes = ["original", "large", "thumb"];
+      for (const size of sizes) {
+        const filePath = path.join(uploadDir, `${imageFilename}-${size}.jpg`);
+        try {
+          await fs.unlink(filePath);
+        } catch {
+          // Filen kanske inte finns – ignorera
+        }
+      }
     }
 
     await pool.query("DELETE FROM paintings WHERE id = $1", [req.params.id]);
