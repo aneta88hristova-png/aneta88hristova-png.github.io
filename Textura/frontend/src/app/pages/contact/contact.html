@@ -1,0 +1,38 @@
+<section class="contact-page">
+  <h1>{{ 'CONTACT_PAGE.TITLE' | translate }}</h1>
+  <p class="intro">{{ 'CONTACT_PAGE.INTRO' | translate }}</p>
+
+  @if (success()) {
+    <div class="success">{{ 'CONTACT_PAGE.SUCCESS' | translate }}</div>
+  }
+
+  <form (ngSubmit)="onSubmit()">
+    <label>
+      {{ 'AUTH.NAME' | translate }} *
+      <input type="text" [(ngModel)]="name" name="name" required />
+    </label>
+
+    <label>
+      {{ 'AUTH.EMAIL' | translate }} *
+      <input type="email" [(ngModel)]="email" name="email" required />
+    </label>
+
+    <label>
+      {{ 'CONTACT_PAGE.SUBJECT' | translate }} *
+      <input type="text" [(ngModel)]="subject" name="subject" required />
+    </label>
+
+    <label>
+      {{ 'CONTACT_PAGE.MESSAGE' | translate }} *
+      <textarea [(ngModel)]="message" name="message" rows="6" required></textarea>
+    </label>
+
+    @if (error()) {
+      <p class="error">{{ error()! | translate }}</p>
+    }
+
+    <button type="submit" [disabled]="loading()">
+      {{ loading() ? ('AUTH.LOADING' | translate) : ('CONTACT_PAGE.SEND' | translate) }}
+    </button>
+  </form>
+</section>

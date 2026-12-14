@@ -47,6 +47,27 @@
   "PROFILE": {
     "TITLE": "My profile"
   },
+  "CONTACT_PAGE": {
+  "TITLE": "Contact me",
+  "INTRO": "Have questions about a painting? Send a message!",
+  "SUBJECT": "Subject",
+  "MESSAGE": "Message",
+  "SEND": "Send message",
+  "SUCCESS": "Thank you! Your message has been sent.",
+  "FAILED": "Could not send message",
+  "NAME_TOO_SHORT": "Name must be at least 2 characters",
+  "INVALID_EMAIL": "Invalid email address",
+  "SUBJECT_TOO_SHORT": "Subject must be at least 2 characters",
+  "MESSAGE_TOO_SHORT": "Message must be at least 10 characters"
+},
+"SUBSCRIBE": {
+  "TITLE": "Newsletter",
+  "INTRO": "Get information about new paintings and exclusive offers.",
+  "BUTTON": "Subscribe",
+  "SUCCESS": "Thank you! You are now a subscriber.",
+  "ALREADY": "You are already subscribed",
+  "FAILED": "Could not subscribe"
+},
   "PAINTINGS": {
   "TITLE": "Paintings",
   "NEW": "New painting",

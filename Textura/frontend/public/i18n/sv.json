@@ -47,6 +47,27 @@
   "PROFILE": {
     "TITLE": "Min profil"
   },
+  "CONTACT_PAGE": {
+  "TITLE": "Kontakta mig",
+  "INTRO": "Har du frågor om en målning? Skicka ett meddelande!",
+  "SUBJECT": "Ämne",
+  "MESSAGE": "Meddelande",
+  "SEND": "Skicka meddelande",
+  "SUCCESS": "Tack! Ditt meddelande har skickats.",
+  "FAILED": "Kunde inte skicka meddelandet",
+  "NAME_TOO_SHORT": "Namnet måste vara minst 2 tecken",
+  "INVALID_EMAIL": "Ogiltig e-postadress",
+  "SUBJECT_TOO_SHORT": "Ämnet måste vara minst 2 tecken",
+  "MESSAGE_TOO_SHORT": "Meddelandet måste vara minst 10 tecken"
+},
+"SUBSCRIBE": {
+  "TITLE": "Nyhetsbrev",
+  "INTRO": "Få information om nya målningar och exklusiva erbjudanden.",
+  "BUTTON": "Prenumerera",
+  "SUCCESS": "Tack! Du är nu prenumerant.",
+  "ALREADY": "Du är redan prenumerant",
+  "FAILED": "Kunde inte prenumerera"
+},
   "PAINTINGS": {
   "TITLE": "Målningar",
   "NEW": "Ny målning",

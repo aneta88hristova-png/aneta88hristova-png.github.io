@@ -1,3 +1,29 @@
 <footer class="footer">
-  <p>&copy; {{ year }} Textura – {{ 'FOOTER.RIGHTS' | translate }}</p>
+  <div class="newsletter">
+    <h3>{{ 'SUBSCRIBE.TITLE' | translate }}</h3>
+    <p>{{ 'SUBSCRIBE.INTRO' | translate }}</p>
+
+    @if (success()) {
+      <p class="success">{{ 'SUBSCRIBE.SUCCESS' | translate }}</p>
+    }
+
+    <form (ngSubmit)="subscribe()">
+      <input
+        type="email"
+        [(ngModel)]="email"
+        name="email"
+        [placeholder]="'AUTH.EMAIL' | translate"
+        required
+      />
+      <button type="submit" [disabled]="loading()">
+        {{ loading() ? ('AUTH.LOADING' | translate) : ('SUBSCRIBE.BUTTON' | translate) }}
+      </button>
+    </form>
+
+    @if (error()) {
+      <p class="error">{{ error()! | translate }}</p>
+    }
+  </div>
+
+  <p class="copyright">&copy; {{ year }} Textura – {{ 'FOOTER.RIGHTS' | translate }}</p>
 </footer>

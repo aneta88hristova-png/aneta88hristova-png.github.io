@@ -7,6 +7,7 @@ import { PaintingsListComponent } from './pages/paintings/paintings-list';
 import { PaintingDetailComponent } from './pages/paintings/painting-detail';
 import { PaintingNewComponent } from './pages/paintings/painting-new';
 import { PaintingEditComponent } from './pages/paintings/painting-edit';
+import { ContactComponent } from './pages/contact/contact';
 import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
@@ -18,6 +19,6 @@ export const routes: Routes = [
   { path: 'paintings/new', component: PaintingNewComponent, canActivate: [authGuard] },
   { path: 'paintings/:id/edit', component: PaintingEditComponent, canActivate: [authGuard] },
   { path: 'paintings/:id', component: PaintingDetailComponent },
-  { path: 'contact', component: HomeComponent },
+  { path: 'contact', component: ContactComponent },
   { path: '**', redirectTo: '' }
 ];
