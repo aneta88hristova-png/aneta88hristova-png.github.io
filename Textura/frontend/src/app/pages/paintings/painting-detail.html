@@ -1,0 +1,32 @@
+<section class="painting-detail">
+  @if (loading()) {
+    <p>{{ 'AUTH.LOADING' | translate }}</p>
+  } @else if (painting(); as p) {
+    <div class="detail-grid">
+      <div class="image">
+        <img [src]="getImageUrl('original')" [alt]="p.title" />
+      </div>
+      <div class="info">
+        <h1>{{ p.title }}</h1>
+        <p class="price">{{ p.price }} kr</p>
+        @if (p.size) {
+          <p class="size">{{ 'PAINTINGS.SIZE' | translate }}: {{ p.size }}</p>
+        }
+        @if (p.description) {
+          <p class="description">{{ p.description }}</p>
+        }
+
+        @if (isOwner()) {
+          <div class="actions">
+            <a [routerLink]="['/paintings', p.id, 'edit']" class="btn-secondary">
+              {{ 'PAINTINGS.EDIT' | translate }}
+            </a>
+            <button class="btn-danger" (click)="onDelete()">
+              {{ 'PAINTINGS.DELETE' | translate }}
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</section>

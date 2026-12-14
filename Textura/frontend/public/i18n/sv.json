@@ -46,5 +46,27 @@
   },
   "PROFILE": {
     "TITLE": "Min profil"
+  },
+  "PAINTINGS": {
+  "TITLE": "Målningar",
+  "NEW": "Ny målning",
+  "EMPTY": "Inga målningar än",
+  "SIZE": "Storlek",
+  "EDIT": "Redigera",
+  "DELETE": "Ta bort",
+  "SAVE": "Spara",
+  "UPDATE": "Uppdatera",
+  "TITLE_FIELD": "Titel",
+  "DESCRIPTION_FIELD": "Beskrivning",
+  "PRICE_FIELD": "Pris",
+  "SIZE_FIELD": "Storlek",
+  "IMAGE_FIELD": "Bild",
+  "TITLE_REQUIRED": "Titel krävs",
+  "PRICE_REQUIRED": "Pris måste vara större än 0",
+  "IMAGE_REQUIRED": "Bild krävs",
+  "FILE_TOO_LARGE": "Bilden är för stor (max 10 MB)",
+  "INVALID_FILE": "Endast JPEG, PNG och WebP tillåtna",
+  "NOT_OWNER": "Du äger inte denna målning",
+  "UPDATE_FAILED": "Kunde inte uppdatera"
   }
 }

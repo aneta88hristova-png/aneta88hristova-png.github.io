@@ -46,5 +46,27 @@
   },
   "PROFILE": {
     "TITLE": "My profile"
+  },
+  "PAINTINGS": {
+  "TITLE": "Paintings",
+  "NEW": "New painting",
+  "EMPTY": "No paintings yet",
+  "SIZE": "Size",
+  "EDIT": "Edit",
+  "DELETE": "Delete",
+  "SAVE": "Save",
+  "UPDATE": "Update",
+  "TITLE_FIELD": "Title",
+  "DESCRIPTION_FIELD": "Description",
+  "PRICE_FIELD": "Price",
+  "SIZE_FIELD": "Size",
+  "IMAGE_FIELD": "Image",
+  "TITLE_REQUIRED": "Title is required",
+  "PRICE_REQUIRED": "Price must be greater than 0",
+  "IMAGE_REQUIRED": "Image is required",
+  "FILE_TOO_LARGE": "Image is too large (max 10 MB)",
+  "INVALID_FILE": "Only JPEG, PNG and WebP allowed",
+  "NOT_OWNER": "You don't own this painting",
+  "UPDATE_FAILED": "Could not update"
   }
 }

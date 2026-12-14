@@ -1,0 +1,42 @@
+<form class="painting-form" (ngSubmit)="onSubmit()">
+  <h1>{{ painting ? ('PAINTINGS.EDIT' | translate) : ('PAINTINGS.NEW' | translate) }}</h1>
+
+  <label>
+    {{ 'PAINTINGS.TITLE_FIELD' | translate }} *
+    <input type="text" [(ngModel)]="title" name="title" required />
+  </label>
+
+  <label>
+    {{ 'PAINTINGS.DESCRIPTION_FIELD' | translate }}
+    <textarea [(ngModel)]="description" name="description" rows="4"></textarea>
+  </label>
+
+  <label>
+    {{ 'PAINTINGS.PRICE_FIELD' | translate }} (kr) *
+    <input type="number" [(ngModel)]="price" name="price" min="1" required />
+  </label>
+
+  <label>
+    {{ 'PAINTINGS.SIZE_FIELD' | translate }}
+    <input type="text" [(ngModel)]="size" name="size" placeholder="50x70 cm" />
+  </label>
+
+  <label>
+    {{ 'PAINTINGS.IMAGE_FIELD' | translate }} {{ painting ? '' : '*' }}
+    <input type="file" accept="image/jpeg,image/png,image/webp" (change)="onFileSelected($event)" />
+  </label>
+
+  @if (filePreview) {
+    <div class="preview">
+      <img [src]="filePreview" alt="Förhandsvisning" />
+    </div>
+  }
+
+  @if (error) {
+    <p class="error">{{ error | translate }}</p>
+  }
+
+  <button type="submit" [disabled]="loading">
+    {{ loading ? ('AUTH.LOADING' | translate) : (submitLabel | translate) }}
+  </button>
+</form>

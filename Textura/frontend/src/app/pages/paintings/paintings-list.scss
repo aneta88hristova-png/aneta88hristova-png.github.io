@@ -1,0 +1,73 @@
+.paintings-list {
+  .header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+
+  .empty {
+    text-align: center;
+    color: #777;
+    padding: 3rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 1rem;
+
+      h3 {
+        margin-bottom: 0.5rem;
+      }
+
+      .price {
+        font-weight: bold;
+        color: #1a1a1a;
+      }
+
+      .size {
+        font-size: 0.85rem;
+        color: #777;
+      }
+    }
+  }
+
+  .btn-primary {
+    background: #1a1a1a;
+    color: #fff;
+    padding: 0.7rem 1.2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 500;
+
+    &:hover {
+      background: #333;
+    }
+  }
+}

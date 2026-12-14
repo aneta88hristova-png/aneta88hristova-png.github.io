@@ -1,0 +1,31 @@
+<section class="paintings-list">
+  <div class="header-row">
+    <h1>{{ 'PAINTINGS.TITLE' | translate }}</h1>
+    @if (auth.isLoggedIn()) {
+      <a routerLink="/paintings/new" class="btn-primary">
+        + {{ 'PAINTINGS.NEW' | translate }}
+      </a>
+    }
+  </div>
+
+  @if (loading()) {
+    <p>{{ 'AUTH.LOADING' | translate }}</p>
+  } @else if (paintings().length === 0) {
+    <p class="empty">{{ 'PAINTINGS.EMPTY' | translate }}</p>
+  } @else {
+    <div class="grid">
+      @for (painting of paintings(); track painting.id) {
+        <a [routerLink]="['/paintings', painting.id]" class="card">
+          <img [src]="getImageUrl(painting.image_filename)" [alt]="painting.title" />
+          <div class="card-body">
+            <h3>{{ painting.title }}</h3>
+            <p class="price">{{ painting.price }} kr</p>
+            @if (painting.size) {
+              <p class="size">{{ painting.size }}</p>
+            }
+          </div>
+        </a>
+      }
+    </div>
+  }
+</section>

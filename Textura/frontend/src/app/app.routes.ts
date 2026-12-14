@@ -3,6 +3,10 @@ import { HomeComponent } from './pages/home/home';
 import { LoginComponent } from './pages/login/login';
 import { RegisterComponent } from './pages/register/register';
 import { ProfileComponent } from './pages/profile/profile';
+import { PaintingsListComponent } from './pages/paintings/paintings-list';
+import { PaintingDetailComponent } from './pages/paintings/painting-detail';
+import { PaintingNewComponent } from './pages/paintings/painting-new';
+import { PaintingEditComponent } from './pages/paintings/painting-edit';
 import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
@@ -10,8 +14,10 @@ export const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
   { path: 'profile', component: ProfileComponent, canActivate: [authGuard] },
-  // Placeholder-routes – byggs ut i Steg 4 och 5
-  { path: 'paintings', component: HomeComponent },
+  { path: 'paintings', component: PaintingsListComponent },
+  { path: 'paintings/new', component: PaintingNewComponent, canActivate: [authGuard] },
+  { path: 'paintings/:id/edit', component: PaintingEditComponent, canActivate: [authGuard] },
+  { path: 'paintings/:id', component: PaintingDetailComponent },
   { path: 'contact', component: HomeComponent },
   { path: '**', redirectTo: '' }
 ];

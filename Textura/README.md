@@ -5,7 +5,7 @@ En plattform för att sälja målningar.
 ## Struktur
 
 - `services/` – microservices (auth, painting, api-gateway)
-- `frontend/` – Angular-app (skapas senare)
+- `frontend/` – Angular-app
 - `docker-compose.yml` – startar databasen
 
 ## Krav
@@ -17,3 +17,4 @@ En plattform för att sälja målningar.
 
 ```bash
 docker compose up -d
+```
