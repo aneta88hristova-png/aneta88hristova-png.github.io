@@ -1,0 +1,30 @@
+<section class="checkout-page">
+  <h1>{{ 'CHECKOUT.TITLE' | translate }}</h1>
+
+  @if (cart.items().length === 0) {
+    <p>{{ 'CART.EMPTY' | translate }}</p>
+    <a routerLink="/paintings">{{ 'CART.CONTINUE_SHOPPING' | translate }}</a>
+  } @else {
+    <div class="order-summary">
+      <h2>{{ 'CHECKOUT.ORDER_SUMMARY' | translate }}</h2>
+      @for (item of cart.items(); track item.id) {
+        <div class="item">
+          <img [src]="getImageUrl(item.image_filename)" [alt]="item.title" />
+          <div>
+            <strong>{{ item.title }}</strong>
+            <p>{{ item.price }} kr</p>
+          </div>
+        </div>
+      }
+      <p class="total">{{ 'CART.TOTAL' | translate }}: <strong>{{ cart.total() }} kr</strong></p>
+    </div>
+
+    @if (error()) {
+      <p class="error">{{ error()! | translate }}</p>
+    }
+
+    <button class="btn-pay" (click)="placeOrder()" [disabled]="loading()">
+      {{ loading() ? ('AUTH.LOADING' | translate) : ('CHECKOUT.PLACE_ORDER' | translate) }}
+    </button>
+  }
+</section>

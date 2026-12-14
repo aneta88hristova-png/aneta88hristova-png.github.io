@@ -31,7 +31,17 @@
         color: #fff;
       }
     }
+    .cart-link {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
 
+  &:hover {
+    background: #333;
+  }
+}
     .logout-btn {
       background: transparent;
       border: 1px solid #555;

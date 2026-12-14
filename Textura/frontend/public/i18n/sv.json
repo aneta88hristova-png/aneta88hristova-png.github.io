@@ -68,6 +68,31 @@
   "ALREADY": "Du är redan prenumerant",
   "FAILED": "Kunde inte prenumerera"
 },
+   "CART": {
+  "TITLE": "Inköpsvagn",
+  "EMPTY": "Din vagn är tom",
+  "ADD": "Lägg i vagn",
+  "IN_CART": "I vagnen",
+  "REMOVE": "Ta bort",
+  "TOTAL": "Totalt",
+  "CONTINUE_SHOPPING": "Fortsätt handla",
+  "CHECKOUT": "Till kassan"
+},
+"CHECKOUT": {
+  "TITLE": "Kassa",
+  "ORDER_SUMMARY": "Ordersammanfattning",
+  "PLACE_ORDER": "Lägg order",
+  "ORDER_FAILED": "Kunde inte skapa order",
+  "PAYMENT_FAILED": "Betalning misslyckades"
+},
+"ORDER": {
+  "THANK_YOU": "Tack för ditt köp!",
+  "ORDER_NUMBER": "Ordernummer",
+  "STATUS": "Status",
+  "TOTAL": "Totalt",
+  "CONTINUE_SHOPPING": "Fortsätt handla"
+},
+
   "PAINTINGS": {
   "TITLE": "Målningar",
   "NEW": "Ny målning",

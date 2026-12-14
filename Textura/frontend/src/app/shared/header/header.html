@@ -7,6 +7,7 @@
   <nav class="nav">
     <a routerLink="/">{{ 'NAV.HOME' | translate }}</a>
     <a routerLink="/paintings">{{ 'NAV.PAINTINGS' | translate }}</a>
+    <a routerLink="/cart" class="cart-link">🛒 {{ cart.count() }}</a>
     <a routerLink="/contact">{{ 'NAV.CONTACT' | translate }}</a>
 
     @if (auth.isLoggedIn()) {

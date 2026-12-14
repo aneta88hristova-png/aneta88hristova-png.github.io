@@ -3,6 +3,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { PaintingService, Painting } from '../../core/services/painting.service';
 import { AuthService } from '../../core/services/auth.service';
+import { CartService } from '../../core/services/cart.service';
 
 @Component({
   selector: 'app-painting-detail',
@@ -15,6 +16,7 @@ export class PaintingDetailComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   auth = inject(AuthService);
+  cart = inject(CartService);
 
   painting = signal<Painting | null>(null);
   loading = signal(true);
@@ -41,6 +43,19 @@ export class PaintingDetailComponent implements OnInit {
     return !!(p && user && p.user_id === user.id);
   }
 
+  addToCart() {
+    const p = this.painting();
+    if (p) {
+      this.cart.add(p);
+      alert('Målningen lades i vagnen!');
+    }
+  }
+
+  inCart(): boolean {
+    const p = this.painting();
+    return p ? this.cart.has(p.id) : false;
+  }
+
   onDelete() {
     if (!confirm('Är du säker på att du vill ta bort målningen?')) return;
     const p = this.painting();
@@ -48,7 +63,7 @@ export class PaintingDetailComponent implements OnInit {
 
     this.paintingService.delete(p.id).subscribe({
       next: () => this.router.navigate(['/paintings']),
-      error: (err) => alert('Kunde inte ta bort: ' + (err.error?.error || 'okänt fel'))
+      error: (err: any) => alert('Kunde inte ta bort: ' + (err.error?.error || 'okänt fel'))
     });
   }
 }

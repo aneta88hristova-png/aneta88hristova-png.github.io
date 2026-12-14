@@ -18,14 +18,15 @@ export class PaintingsListComponent implements OnInit {
   loading = signal(true);
 
   ngOnInit() {
-    this.paintingService.list().subscribe({
-      next: (res) => {
-        this.paintings.set(res.paintings);
-        this.loading.set(false);
-      },
-      error: () => this.loading.set(false)
-    });
-  }
+  this.paintingService.list().subscribe({
+    next: (res) => {
+      // Filtrera bort sålda målningar
+      this.paintings.set(res.paintings.filter((p) => !p.sold));
+      this.loading.set(false);
+    },
+    error: () => this.loading.set(false)
+  });
+ }
 
   getImageUrl(filename: string): string {
     return this.paintingService.getImageUrl(filename, 'thumb');

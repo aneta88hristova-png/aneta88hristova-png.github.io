@@ -1,0 +1,29 @@
+<section class="cart-page">
+  <h1>{{ 'CART.TITLE' | translate }}</h1>
+
+  @if (cart.items().length === 0) {
+    <p class="empty">{{ 'CART.EMPTY' | translate }}</p>
+    <a routerLink="/paintings" class="btn-secondary">{{ 'CART.CONTINUE_SHOPPING' | translate }}</a>
+  } @else {
+    <div class="cart-items">
+      @for (item of cart.items(); track item.id) {
+        <div class="cart-item">
+          <img [src]="getImageUrl(item.image_filename)" [alt]="item.title" />
+          <div class="item-info">
+            <h3>{{ item.title }}</h3>
+            <p class="price">{{ item.price }} kr</p>
+          </div>
+          <button class="btn-remove" (click)="remove(item.id)">✕</button>
+        </div>
+      }
+    </div>
+
+    <div class="cart-summary">
+      <p class="total">{{ 'CART.TOTAL' | translate }}: <strong>{{ cart.total() }} kr</strong></p>
+      <div class="actions">
+        <a routerLink="/paintings" class="btn-secondary">{{ 'CART.CONTINUE_SHOPPING' | translate }}</a>
+        <a routerLink="/checkout" class="btn-primary">{{ 'CART.CHECKOUT' | translate }}</a>
+      </div>
+    </div>
+  }
+</section>

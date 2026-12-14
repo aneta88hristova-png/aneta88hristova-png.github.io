@@ -68,6 +68,31 @@
   "ALREADY": "You are already subscribed",
   "FAILED": "Could not subscribe"
 },
+  "CART": {
+  "TITLE": "Shopping cart",
+  "EMPTY": "Your cart is empty",
+  "ADD": "Add to cart",
+  "IN_CART": "In cart",
+  "REMOVE": "Remove",
+  "TOTAL": "Total",
+  "CONTINUE_SHOPPING": "Continue shopping",
+  "CHECKOUT": "Checkout"
+},
+"CHECKOUT": {
+  "TITLE": "Checkout",
+  "ORDER_SUMMARY": "Order summary",
+  "PLACE_ORDER": "Place order",
+  "ORDER_FAILED": "Could not create order",
+  "PAYMENT_FAILED": "Payment failed"
+},
+"ORDER": {
+  "THANK_YOU": "Thank you for your purchase!",
+  "ORDER_NUMBER": "Order number",
+  "STATUS": "Status",
+  "TOTAL": "Total",
+  "CONTINUE_SHOPPING": "Continue shopping"
+},
+
   "PAINTINGS": {
   "TITLE": "Paintings",
   "NEW": "New painting",

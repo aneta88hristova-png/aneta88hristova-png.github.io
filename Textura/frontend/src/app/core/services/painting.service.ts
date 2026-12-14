@@ -12,6 +12,8 @@ export interface Painting {
   user_id: number;
   created_at: string;
   updated_at: string;
+  sold?: boolean;
+  sold_at?: string;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -47,4 +49,8 @@ export class PaintingService {
   getImageUrl(filename: string, size: 'original' | 'large' | 'thumb' = 'large', ext = 'jpg'): string {
     return `${this.uploadsUrl}/${filename}-${size}.${ext}`;
   }
+
+  listAvailable(): Observable<{ paintings: Painting[] }> {
+  return this.http.get<{ paintings: Painting[] }>(this.apiUrl);
+}
 }
