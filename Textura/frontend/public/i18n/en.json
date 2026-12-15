@@ -11,10 +11,21 @@
     "LOGIN": "Log in",
     "REGISTER": "Register"
   },
-  "HOME": {
-    "WELCOME": "Welcome to Textura",
-    "INTRO": "Explore and buy unique paintings."
-  },
+"HOME": {
+  "WELCOME": "Welcome to Textura",
+  "INTRO": "Explore and buy unique paintings.",
+  "EYEBROW": "Handmade original paintings",
+  "SUBTITLE": "Art with texture and depth",
+  "CTA": "Explore the gallery",
+  "INTRO_TITLE": "Art that touches",
+  "INTRO_TEXT": "Each painting is a unique original, handcrafted with texture paste to give depth and a three-dimensional surface.",
+  "FEATURED_TITLE": "Featured paintings",
+  "VIEW_ALL": "View all",
+  "CRAFT_TITLE": "The craft",
+  "CRAFT_TEXT": "The paintings are created with texture paste (impasto) that gives a tactile and three-dimensional surface. Each layer is built by hand to create depth and character.",
+  "ABOUT_TITLE": "About Textura",
+  "ABOUT_TEXT": "Textura is a personal art platform focused on handmade original paintings. Each piece is unique and created with care and passion for the craft."
+},
   "FOOTER": {
     "RIGHTS": "All rights reserved"
   },
@@ -90,7 +101,8 @@
   "ORDER_NUMBER": "Order number",
   "STATUS": "Status",
   "TOTAL": "Total",
-  "CONTINUE_SHOPPING": "Continue shopping"
+  "CONTINUE_SHOPPING": "Continue shopping",
+  "CONFIRMED": "Order confirmed"
 },
 
   "PAINTINGS": {
@@ -113,6 +125,8 @@
   "FILE_TOO_LARGE": "Image is too large (max 10 MB)",
   "INVALID_FILE": "Only JPEG, PNG and WebP allowed",
   "NOT_OWNER": "You don't own this painting",
-  "UPDATE_FAILED": "Could not update"
+  "UPDATE_FAILED": "Could not update",
+  "CHOOSE_FILE": "Choose image",
+  "NO_FILE": "No file selected"
   }
 }

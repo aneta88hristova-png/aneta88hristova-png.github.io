@@ -11,18 +11,25 @@ import { OrderService, Order } from '../../core/services/order.service';
       @if (loading()) {
         <p>{{ 'AUTH.LOADING' | translate }}</p>
       } @else if (order()) {
-        <h1>✓ {{ 'ORDER.THANK_YOU' | translate }}</h1>
-        <p class="order-number">{{ 'ORDER.ORDER_NUMBER' | translate }}: #{{ order()!.id }}</p>
-        <p class="status">{{ 'ORDER.STATUS' | translate }}: <strong>{{ order()!.status }}</strong></p>
-        <p class="total">{{ 'ORDER.TOTAL' | translate }}: <strong>{{ order()!.total }} kr</strong></p>
+        <p class="eyebrow">{{ 'ORDER.CONFIRMED' | translate }}</p>
+        <h1>{{ 'ORDER.THANK_YOU' | translate }}</h1>
+
+        <div class="order-details">
+          <p class="order-number">{{ 'ORDER.ORDER_NUMBER' | translate }}: <strong>#{{ order()!.id }}</strong></p>
+          <p class="status">{{ 'ORDER.STATUS' | translate }}: <strong>{{ order()!.status }}</strong></p>
+        </div>
 
         <div class="items">
           @for (item of order()!.items; track item.id) {
             <div class="item">
-              <strong>{{ item.title }}</strong>
-              <span>{{ item.price }} kr</span>
+              <span class="item-title">{{ item.title }}</span>
+              <span class="item-price">{{ item.price }} kr</span>
             </div>
           }
+          <div class="total-row">
+            <span>{{ 'ORDER.TOTAL' | translate }}</span>
+            <strong>{{ order()!.total }} kr</strong>
+          </div>
         </div>
 
         <a routerLink="/paintings" class="btn">{{ 'ORDER.CONTINUE_SHOPPING' | translate }}</a>
@@ -32,46 +39,125 @@ import { OrderService, Order } from '../../core/services/order.service';
   styles: [`
     .order-confirmation {
       max-width: 600px;
-      margin: 3rem auto;
+      margin: 4rem auto;
       text-align: center;
 
-      h1 {
-        color: #2a7;
+      .eyebrow {
+        font-family: var(--font-sans);
+        font-size: 0.75rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--taupe);
         margin-bottom: 1rem;
       }
 
-      .order-number {
-        font-size: 1.2rem;
-        margin-bottom: 0.5rem;
+      h1 {
+        font-family: var(--font-serif);
+        font-size: clamp(2rem, 4vw, 2.75rem);
+        font-weight: 400;
+        letter-spacing: 0.03em;
+        margin-bottom: 2rem;
+        line-height: 1.2;
       }
 
-      .status, .total {
-        margin-bottom: 0.5rem;
+      .order-details {
+        margin-bottom: 2rem;
+
+        p {
+          font-family: var(--font-sans);
+          font-size: 0.85rem;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: var(--taupe);
+          margin: 0.5rem 0;
+
+          strong {
+            color: var(--espresso);
+            font-weight: 600;
+            margin-left: 0.5rem;
+          }
+        }
       }
 
       .items {
-        background: #fff;
-        padding: 1.5rem;
-        border-radius: 8px;
+        background: var(--off-white);
+        padding: 2rem;
+        border: 1px solid var(--sand);
         margin: 2rem 0;
         text-align: left;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 
         .item {
           display: flex;
           justify-content: space-between;
-          padding: 0.5rem 0;
-          border-bottom: 1px solid #eee;
+          padding: 0.75rem 0;
+          border-bottom: 1px solid var(--sand);
+
+          .item-title {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--espresso);
+          }
+
+          .item-price {
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            color: var(--taupe);
+            letter-spacing: 0.05em;
+          }
+        }
+
+        .total-row {
+          display: flex;
+          justify-content: space-between;
+          padding-top: 1rem;
+          margin-top: 0.5rem;
+          border-top: 2px solid var(--espresso);
+
+          span {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--taupe);
+          }
+
+          strong {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: var(--espresso);
+          }
         }
       }
 
       .btn {
         display: inline-block;
-        padding: 0.9rem 1.5rem;
-        background: #1a1a1a;
-        color: #fff;
+        padding: 1rem 2.5rem;
+        background: transparent;
+        color: var(--espresso);
+        border: 1px solid var(--espresso);
         text-decoration: none;
-        border-radius: 4px;
+        font-family: var(--font-sans);
+        font-size: 0.85rem;
+        font-weight: 500;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        transition: all 0.3s ease;
+
+        &:hover {
+          background: var(--espresso);
+          color: var(--cream);
+        }
+      }
+    }
+
+    @media (max-width: 640px) {
+      .order-confirmation {
+        margin: 2rem 1rem;
+
+        .items {
+          padding: 1.5rem;
+        }
       }
     }
   `]

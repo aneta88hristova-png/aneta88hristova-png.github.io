@@ -1,4 +1,64 @@
-<section class="home">
-  <h1>{{ 'HOME.WELCOME' | translate }}</h1>
-  <p>{{ 'HOME.INTRO' | translate }}</p>
+<!-- HERO -->
+<section class="hero">
+  @if (featured().length > 0) {
+    <div class="hero-image">
+      <img [src]="getImageUrl(featured()[0].image_filename, 'original')" [alt]="featured()[0].title" />
+    </div>
+  }
+  <div class="hero-content">
+    <p class="hero-eyebrow">{{ 'HOME.EYEBROW' | translate }}</p>
+    <h1 class="hero-title">TEXTURA</h1>
+    <p class="hero-subtitle">{{ 'HOME.SUBTITLE' | translate }}</p>
+    <a routerLink="/paintings" class="hero-cta">{{ 'HOME.CTA' | translate }}</a>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+  <h2>{{ 'HOME.INTRO_TITLE' | translate }}</h2>
+  <p>{{ 'HOME.INTRO_TEXT' | translate }}</p>
+</section>
+
+<!-- GALLERI – utvalda målningar -->
+<section class="featured">
+  <h2>{{ 'HOME.FEATURED_TITLE' | translate }}</h2>
+  @if (loading()) {
+    <p>{{ 'AUTH.LOADING' | translate }}</p>
+  } @else if (featured().length === 0) {
+    <p class="empty">{{ 'PAINTINGS.EMPTY' | translate }}</p>
+  } @else {
+    <div class="featured-grid">
+      @for (painting of featured(); track painting.id) {
+        <a [routerLink]="['/paintings', painting.id]" class="featured-card">
+          <div class="featured-image">
+            <img [src]="getImageUrl(painting.image_filename, 'large')" [alt]="painting.title" />
+          </div>
+          <div class="featured-info">
+            <h3>{{ painting.title }}</h3>
+            <p class="price">{{ painting.price }} kr</p>
+          </div>
+        </a>
+      }
+    </div>
+    <div class="featured-cta">
+      <a routerLink="/paintings" class="link-arrow">{{ 'HOME.VIEW_ALL' | translate }} →</a>
+    </div>
+  }
+</section>
+
+<!-- OM HANTVERKET -->
+<section class="craft">
+  <div class="craft-content">
+    <h2>{{ 'HOME.CRAFT_TITLE' | translate }}</h2>
+    <p>{{ 'HOME.CRAFT_TEXT' | translate }}</p>
+  </div>
+</section>
+
+<!-- OM TEXTURA -->
+<section class="about">
+  <div class="about-content">
+    <h2>{{ 'HOME.ABOUT_TITLE' | translate }}</h2>
+    <p>{{ 'HOME.ABOUT_TEXT' | translate }}</p>
+    <a routerLink="/contact" class="link-arrow">{{ 'NAV.CONTACT' | translate }} →</a>
+  </div>
 </section>

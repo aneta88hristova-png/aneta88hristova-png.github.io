@@ -21,10 +21,25 @@
     <input type="text" [(ngModel)]="size" name="size" placeholder="50x70 cm" />
   </label>
 
-  <label>
-    {{ 'PAINTINGS.IMAGE_FIELD' | translate }} {{ painting ? '' : '*' }}
-    <input type="file" accept="image/jpeg,image/png,image/webp" (change)="onFileSelected($event)" />
-  </label>
+  <div class="file-field">
+    <span class="file-label">
+      {{ 'PAINTINGS.IMAGE_FIELD' | translate }} {{ painting ? '' : '*' }}
+    </span>
+    <label class="file-upload">
+      <input
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        (change)="onFileSelected($event)"
+        hidden
+      />
+      <span class="file-upload-btn">{{ 'PAINTINGS.CHOOSE_FILE' | translate }}</span>
+      @if (selectedFile) {
+        <span class="file-upload-name">{{ selectedFile.name }}</span>
+      } @else {
+        <span class="file-upload-name">{{ 'PAINTINGS.NO_FILE' | translate }}</span>
+      }
+    </label>
+  </div>
 
   @if (filePreview) {
     <div class="preview">

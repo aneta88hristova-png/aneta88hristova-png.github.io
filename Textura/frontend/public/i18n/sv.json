@@ -11,10 +11,21 @@
     "LOGIN": "Logga in",
     "REGISTER": "Registrera"
   },
-  "HOME": {
-    "WELCOME": "Välkommen till Textura",
-    "INTRO": "Utforska och köp unika målningar."
-  },
+ "HOME": {
+  "WELCOME": "Välkommen till Textura",
+  "INTRO": "Utforska och köp unika målningar.",
+  "EYEBROW": "Handgjorda originalmålningar",
+  "SUBTITLE": "Konst med struktur och djup",
+  "CTA": "Utforska galleriet",
+  "INTRO_TITLE": "Konst som berör",
+  "INTRO_TEXT": "Varje målning är ett unikt original, skapat för hand med strukturpasta för att ge djup och tredimensionell yta.",
+  "FEATURED_TITLE": "Utvalda målningar",
+  "VIEW_ALL": "Visa alla",
+  "CRAFT_TITLE": "Hantverket",
+  "CRAFT_TEXT": "Målningarna skapas med strukturpasta (impasto) som ger en taktil och tredimensionell yta. Varje lager byggs upp för hand för att skapa djup och karaktär.",
+  "ABOUT_TITLE": "Om Textura",
+  "ABOUT_TEXT": "Textura är en personlig konstplattform med fokus på handgjorda originalmålningar. Varje verk är unikt och skapat med omsorg och passion för hantverket."
+},
   "FOOTER": {
     "RIGHTS": "Alla rättigheter förbehållna"
   },
@@ -90,7 +101,8 @@
   "ORDER_NUMBER": "Ordernummer",
   "STATUS": "Status",
   "TOTAL": "Totalt",
-  "CONTINUE_SHOPPING": "Fortsätt handla"
+  "CONTINUE_SHOPPING": "Fortsätt handla",
+  "CONFIRMED": "Order bekräftad"
 },
 
   "PAINTINGS": {
@@ -113,6 +125,8 @@
   "FILE_TOO_LARGE": "Bilden är för stor (max 10 MB)",
   "INVALID_FILE": "Endast JPEG, PNG och WebP tillåtna",
   "NOT_OWNER": "Du äger inte denna målning",
-  "UPDATE_FAILED": "Kunde inte uppdatera"
+  "UPDATE_FAILED": "Kunde inte uppdatera",
+  "CHOOSE_FILE": "Välj bild",
+  "NO_FILE": "Ingen fil vald"
   }
 }

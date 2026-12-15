@@ -7,7 +7,6 @@
   <nav class="nav">
     <a routerLink="/">{{ 'NAV.HOME' | translate }}</a>
     <a routerLink="/paintings">{{ 'NAV.PAINTINGS' | translate }}</a>
-    <a routerLink="/cart" class="cart-link">🛒 {{ cart.count() }}</a>
     <a routerLink="/contact">{{ 'NAV.CONTACT' | translate }}</a>
 
     @if (auth.isLoggedIn()) {
@@ -19,8 +18,17 @@
     }
   </nav>
 
-  <div class="lang-switch">
-    <button [class.active]="currentLang === 'sv'" (click)="switchLanguage('sv')">SV</button>
-    <button [class.active]="currentLang === 'en'" (click)="switchLanguage('en')">EN</button>
+  <div class="header-right">
+    <a routerLink="/cart" class="cart-link" [attr.aria-label]="'CART.TITLE' | translate">
+      🛒
+      @if (cart.count() > 0) {
+        <span class="cart-badge">{{ cart.count() }}</span>
+      }
+    </a>
+
+    <div class="lang-switch">
+      <button [class.active]="currentLang === 'sv'" (click)="switchLanguage('sv')">SV</button>
+      <button [class.active]="currentLang === 'en'" (click)="switchLanguage('en')">EN</button>
+    </div>
   </div>
 </header>

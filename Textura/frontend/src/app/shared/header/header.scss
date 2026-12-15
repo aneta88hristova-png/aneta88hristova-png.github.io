@@ -2,78 +2,149 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 2rem;
-  background: #1a1a1a;
-  color: #fff;
+  padding: 1.5rem 2rem;
+  background: var(--cream);
+  color: var(--espresso);
+  border-bottom: 1px solid var(--sand);
+  font-family: var(--font-sans);
 
   .logo a {
-    color: #fff;
+    font-family: var(--font-serif);
+    color: var(--espresso);
     text-decoration: none;
-    font-size: 1.5rem;
-    font-weight: bold;
+    font-size: 2rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
   }
 
   .tagline {
     display: block;
-    font-size: 0.8rem;
-    color: #aaa;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    color: var(--taupe);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.25rem;
   }
 
   .nav {
     display: flex;
-    gap: 1.5rem;
+    gap: 2rem;
     align-items: center;
 
     a {
-      color: #ddd;
+      color: var(--espresso);
       text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: opacity 0.2s ease;
+
       &:hover {
-        color: #fff;
+        opacity: 0.6;
       }
     }
-    .cart-link {
-  color: #fff;
-  text-decoration: none;
-  font-size: 1rem;
-  padding: 0.25rem 0.5rem;
-  border-radius: 4px;
 
-  &:hover {
-    background: #333;
-  }
-}
     .logout-btn {
       background: transparent;
-      border: 1px solid #555;
-      color: #ddd;
-      padding: 0.25rem 0.6rem;
-      border-radius: 4px;
+      border: 1px solid var(--taupe);
+      color: var(--espresso);
+      padding: 0.4rem 0.9rem;
+      border-radius: 2px;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: all 0.2s ease;
 
       &:hover {
-        background: #333;
-        color: #fff;
+        background: var(--espresso);
+        color: var(--cream);
+        border-color: var(--espresso);
       }
     }
   }
 
-  .lang-switch {
+  .header-right {
     display: flex;
-    gap: 0.25rem;
+    align-items: center;
+    gap: 1.5rem;
 
-    button {
-      background: transparent;
-      border: 1px solid #555;
-      color: #ddd;
-      padding: 0.25rem 0.5rem;
-      cursor: pointer;
-      border-radius: 4px;
+    .cart-link {
+      position: relative;
+      color: var(--espresso);
+      text-decoration: none;
+      font-size: 1.25rem;
+      display: inline-flex;
+      align-items: center;
+      transition: opacity 0.2s ease;
 
-      &.active {
-        background: #fff;
-        color: #1a1a1a;
+      &:hover {
+        opacity: 0.6;
       }
+
+      .cart-badge {
+        position: absolute;
+        top: -6px;
+        right: -8px;
+        background: var(--espresso);
+        color: var(--cream);
+        font-size: 0.65rem;
+        font-weight: 500;
+        min-width: 18px;
+        height: 18px;
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 4px;
+      }
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 0.25rem;
+
+      button {
+        background: transparent;
+        border: none;
+        color: var(--taupe);
+        padding: 0.25rem 0.4rem;
+        cursor: pointer;
+        font-size: 0.8rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        transition: color 0.2s ease;
+
+        &.active {
+          color: var(--espresso);
+          border-bottom: 1px solid var(--espresso);
+        }
+
+        &:hover {
+          color: var(--espresso);
+        }
+      }
+    }
+  }
+}
+
+/* Responsivitet */
+@media (max-width: 900px) {
+  .header {
+    flex-wrap: wrap;
+    padding: 1rem 1.25rem;
+    gap: 1rem;
+
+    .nav {
+      order: 3;
+      width: 100%;
+      justify-content: center;
+      gap: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--sand);
     }
   }
 }
