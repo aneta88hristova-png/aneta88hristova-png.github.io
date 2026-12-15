@@ -1,7 +1,3 @@
-# docker-compose.yml
-# Beskriver alla containrar för Textura.
-# Just nu: EN PostgreSQL-databas som alla services delar på (förenklad start).
-
 services:
   postgres:
     image: postgres:16-alpine
@@ -19,6 +15,97 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+    networks:
+      - textura-network
+
+  auth-service:
+    build: ./services/auth-service
+    container_name: textura-auth
+    environment:
+      PORT: 3001
+      DATABASE_URL: postgresql://textura_user:textura_password_dev@postgres:5432/textura_db
+      JWT_SECRET: byt-ut-detta-till-en-lang-hemlig-strang-minst-32-tecken
+      JWT_EXPIRES_IN: 7d
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - textura-network
+
+  painting-service:
+    build: ./services/painting-service
+    container_name: textura-painting
+    environment:
+      PORT: 3002
+      DATABASE_URL: postgresql://textura_user:textura_password_dev@postgres:5432/textura_db
+      JWT_SECRET: byt-ut-detta-till-en-lang-hemlig-strang-minst-32-tecken
+      UPLOAD_DIR: ./uploads
+    volumes:
+      - painting_uploads:/app/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - textura-network
+
+  contact-service:
+    build: ./services/contact-service
+    container_name: textura-contact
+    environment:
+      PORT: 3003
+      DATABASE_URL: postgresql://textura_user:textura_password_dev@postgres:5432/textura_db
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - textura-network
+
+  payment-service:
+    build: ./services/payment-service
+    container_name: textura-payment
+    environment:
+      PORT: 3004
+      DATABASE_URL: postgresql://textura_user:textura_password_dev@postgres:5432/textura_db
+      JWT_SECRET: byt-ut-detta-till-en-lang-hemlig-strang-minst-32-tecken
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - textura-network
+
+  api-gateway:
+    build: ./services/api-gateway
+    container_name: textura-gateway
+    environment:
+      PORT: 3000
+      AUTH_SERVICE: http://auth-service:3001
+      PAINTING_SERVICE: http://painting-service:3002
+      CONTACT_SERVICE: http://contact-service:3003
+      PAYMENT_SERVICE: http://payment-service:3004
+    ports:
+      - "3000:3000"
+    depends_on:
+      - auth-service
+      - painting-service
+      - contact-service
+      - payment-service
+    networks:
+      - textura-network
+
+  frontend:
+    build: ./frontend
+    container_name: textura-frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - api-gateway
+    networks:
+      - textura-network
 
 volumes:
   textura_db_data:
+  painting_uploads:
+
+networks:
+  textura-network:
+    driver: bridge

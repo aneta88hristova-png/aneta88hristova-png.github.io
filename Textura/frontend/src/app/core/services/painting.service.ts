@@ -19,8 +19,8 @@ export interface Painting {
 @Injectable({ providedIn: 'root' })
 export class PaintingService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:3002/api/paintings';
-  private uploadsUrl = 'http://localhost:3002/uploads';
+  private apiUrl = '/api/paintings';
+  private uploadsUrl = '/uploads';
 
   list(): Observable<{ paintings: Painting[] }> {
     return this.http.get<{ paintings: Painting[] }>(this.apiUrl);

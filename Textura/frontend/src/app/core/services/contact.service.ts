@@ -17,7 +17,7 @@ export interface Subscriber {
 @Injectable({ providedIn: 'root' })
 export class ContactService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:3003/api';
+  private apiUrl = '/api';
 
   sendMessage(data: ContactMessage): Observable<{ message: any }> {
     return this.http.post<{ message: any }>(`${this.apiUrl}/contact`, data);

@@ -21,7 +21,7 @@ export class AuthService {
   private http = inject(HttpClient);
   private router = inject(Router);
 
-  private apiUrl = 'http://localhost:3001/api/auth';
+  private apiUrl = '/api/auth';
   private readonly TOKEN_KEY = 'textura_token';
   private readonly USER_KEY = 'textura_user';
 

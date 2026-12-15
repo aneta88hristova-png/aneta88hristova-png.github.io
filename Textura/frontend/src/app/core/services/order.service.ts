@@ -25,7 +25,7 @@ export interface Order {
 @Injectable({ providedIn: 'root' })
 export class OrderService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:3004/api/orders';
+  private apiUrl = '/api/orders';
 
   list(): Observable<{ orders: Order[] }> {
     return this.http.get<{ orders: Order[] }>(this.apiUrl);
