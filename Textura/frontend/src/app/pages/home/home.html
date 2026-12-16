@@ -1,10 +1,8 @@
 <!-- HERO -->
 <section class="hero">
-  @if (featured().length > 0) {
-    <div class="hero-image">
-      <img [src]="getImageUrl(featured()[0].image_filename, 'original')" [alt]="featured()[0].title" />
-    </div>
-  }
+  <div class="hero-image">
+    <img src="hero.png" alt="Textura" />
+  </div>
   <div class="hero-content">
     <p class="hero-eyebrow">{{ 'HOME.EYEBROW' | translate }}</p>
     <h1 class="hero-title">TEXTURA</h1>
@@ -28,20 +26,17 @@
     <p class="empty">{{ 'PAINTINGS.EMPTY' | translate }}</p>
   } @else {
     <div class="featured-grid">
-      @for (painting of featured(); track painting.id) {
-        <a [routerLink]="['/paintings', painting.id]" class="featured-card">
-          <div class="featured-image">
-            <img [src]="getImageUrl(painting.image_filename, 'large')" [alt]="painting.title" />
-          </div>
-          <div class="featured-info">
-            <h3>{{ painting.title }}</h3>
-            <p class="price">{{ painting.price }} kr</p>
-          </div>
-        </a>
-      }
+@for (painting of featured(); track painting.id) {
+  <a [routerLink]="['/paintings', painting.id]" class="featured-card">
+    <div class="featured-image">
+      <img [src]="getImageUrl(painting.image_filename, 'large')" [alt]="painting.title" />
     </div>
-    <div class="featured-cta">
-      <a routerLink="/paintings" class="link-arrow">{{ 'HOME.VIEW_ALL' | translate }} →</a>
+    <div class="featured-info">
+      <h3>{{ painting.title }}</h3>
+      <p class="price">{{ painting.price }} kr</p>
+    </div>
+  </a>
+}
     </div>
   }
 </section>

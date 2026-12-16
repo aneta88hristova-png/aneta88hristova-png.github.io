@@ -15,10 +15,9 @@ export class HomeComponent implements OnInit {
   featured = signal<Painting[]>([]);
   loading = signal(true);
 
-  ngOnInit() {
+ ngOnInit() {
     this.paintingService.list().subscribe({
       next: (res) => {
-        // Filtrera bort sålda, ta de 3 senaste
         this.featured.set(res.paintings.filter((p) => !p.sold).slice(0, 3));
         this.loading.set(false);
       },
@@ -26,7 +25,7 @@ export class HomeComponent implements OnInit {
     });
   }
 
-  getImageUrl(filename: string, size: 'original' | 'large' | 'thumb' = 'large'): string {
+   getImageUrl(filename: string, size: 'original' | 'large' | 'thumb' = 'large'): string {
     return this.paintingService.getImageUrl(filename, size);
   }
 }
