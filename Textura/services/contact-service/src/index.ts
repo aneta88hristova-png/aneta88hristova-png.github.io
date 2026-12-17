@@ -3,6 +3,7 @@ import express from "express";
 import cors from "cors";
 import contactRoutes from "./routes/contact.js";
 import subscribeRoutes from "./routes/subscribe.js";
+import adminRoutes from "./routes/admin.js";
 
 const app = express();
 const PORT = process.env.PORT || 3003;
@@ -16,6 +17,7 @@ app.get("/health", (_req, res) => {
 
 app.use("/api/contact", contactRoutes);
 app.use("/api/subscribe", subscribeRoutes);
+app.use("/api/admin", adminRoutes);
 
 app.listen(PORT, () => {
   console.log(`✅ contact-service listening on http://localhost:${PORT}`);

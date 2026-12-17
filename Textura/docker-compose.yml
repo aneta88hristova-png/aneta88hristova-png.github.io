@@ -54,12 +54,13 @@ services:
     environment:
       PORT: 3003
       DATABASE_URL: postgresql://textura_user:textura_password_dev@postgres:5432/textura_db
+      JWT_SECRET: byt-ut-detta-till-en-lang-hemlig-strang-minst-32-tecken
     depends_on:
       postgres:
         condition: service_healthy
     networks:
       - textura-network
-
+      
   payment-service:
     build: ./services/payment-service
     container_name: textura-payment

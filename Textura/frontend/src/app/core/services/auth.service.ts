@@ -8,6 +8,7 @@ export interface User {
   id: number;
   email: string;
   name: string;
+  role?: string;
   created_at?: string;
 }
 
@@ -38,6 +39,11 @@ export class AuthService {
 
   isLoggedIn(): boolean {
     return !!this.getToken();
+  }
+
+  isAdmin(): boolean {
+    const user = this.currentUser();
+    return user?.role === 'admin';
   }
 
   register(email: string, password: string, name: string): Observable<{ user: User }> {

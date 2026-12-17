@@ -8,6 +8,7 @@
     "PAINTINGS": "Paintings",
     "ABOUT": "About",
     "CONTACT": "Contact",
+    "ADMIN": "Admin",
     "LOGIN": "Log in",
     "REGISTER": "Register"
   },
@@ -70,6 +71,20 @@
   "INVALID_EMAIL": "Invalid email address",
   "SUBJECT_TOO_SHORT": "Subject must be at least 2 characters",
   "MESSAGE_TOO_SHORT": "Message must be at least 10 characters"
+},
+"ADMIN": {
+  "TITLE": "Admin",
+  "MESSAGES": "Messages",
+  "ORDERS": "Orders",
+  "SUBSCRIBERS": "Subscribers",
+  "USERS": "Users",
+  "NO_MESSAGES": "No messages",
+  "NO_ORDERS": "No orders",
+  "NO_SUBSCRIBERS": "No subscribers",
+  "NO_USERS": "No users",
+  "MARK_READ": "Mark as read",
+  "ROLE": "Role",
+  "ACTIVE": "Active"
 },
 "SUBSCRIBE": {
   "TITLE": "Newsletter",

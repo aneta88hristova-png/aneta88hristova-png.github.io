@@ -12,6 +12,8 @@ import { CartComponent } from './pages/cart/cart';
 import { CheckoutComponent } from './pages/cart/checkout';
 import { OrderConfirmationComponent } from './pages/cart/order-confirmation';
 import { authGuard } from './core/guards/auth.guard';
+import { AdminComponent } from './pages/admin/admin';
+import { adminGuard } from './core/guards/admin.guard';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -26,5 +28,6 @@ export const routes: Routes = [
   { path: 'cart', component: CartComponent },
   { path: 'checkout', component: CheckoutComponent, canActivate: [authGuard] },
   { path: 'order/:id', component: OrderConfirmationComponent, canActivate: [authGuard] },
+  { path: 'admin', component: AdminComponent, canActivate: [adminGuard] },
   { path: '**', redirectTo: '' }
 ];

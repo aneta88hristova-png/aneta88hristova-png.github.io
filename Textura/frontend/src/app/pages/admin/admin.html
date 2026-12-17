@@ -1,0 +1,127 @@
+<section class="admin-page">
+  <h1>{{ 'ADMIN.TITLE' | translate }}</h1>
+
+  <div class="tabs">
+    <button [class.active]="activeTab() === 'messages'" (click)="setTab('messages')">
+      {{ 'ADMIN.MESSAGES' | translate }} ({{ messages().length }})
+    </button>
+    <button [class.active]="activeTab() === 'orders'" (click)="setTab('orders')">
+      {{ 'ADMIN.ORDERS' | translate }} ({{ orders().length }})
+    </button>
+    <button [class.active]="activeTab() === 'subscribers'" (click)="setTab('subscribers')">
+      {{ 'ADMIN.SUBSCRIBERS' | translate }} ({{ subscribers().length }})
+    </button>
+    <button [class.active]="activeTab() === 'users'" (click)="setTab('users')">
+      {{ 'ADMIN.USERS' | translate }} ({{ users().length }})
+    </button>
+  </div>
+
+  @if (loading()) {
+    <p class="loading">{{ 'AUTH.LOADING' | translate }}</p>
+  } @else {
+    <!-- MEDDELANDEN -->
+    @if (activeTab() === 'messages') {
+      <div class="tab-content">
+        @if (messages().length === 0) {
+          <p class="empty">{{ 'ADMIN.NO_MESSAGES' | translate }}</p>
+        } @else {
+          @for (msg of messages(); track msg.id) {
+            <div class="card" [class.unread]="!msg.read">
+              <div class="card-header">
+                <div>
+                  <strong>{{ msg.name }}</strong> &lt;{{ msg.email }}&gt;
+                </div>
+                <div class="date">{{ msg.created_at | date:'short' }}</div>
+              </div>
+              <h3>{{ msg.subject }}</h3>
+              <p class="message-text">{{ msg.message }}</p>
+              <div class="card-actions">
+                @if (!msg.read) {
+                  <button (click)="markRead(msg)">{{ 'ADMIN.MARK_READ' | translate }}</button>
+                }
+                <button class="btn-danger" (click)="deleteMessage(msg.id)">{{ 'PAINTINGS.DELETE' | translate }}</button>
+              </div>
+            </div>
+          }
+        }
+      </div>
+    }
+
+    <!-- ORDRAR -->
+    @if (activeTab() === 'orders') {
+      <div class="tab-content">
+        @if (orders().length === 0) {
+          <p class="empty">{{ 'ADMIN.NO_ORDERS' | translate }}</p>
+        } @else {
+          @for (order of orders(); track order.id) {
+            <div class="card">
+              <div class="card-header">
+                <div><strong>#{{ order.id }}</strong> – {{ order.total }} kr</div>
+                <div class="date">{{ order.created_at | date:'short' }}</div>
+              </div>
+              <p><strong>Status:</strong> {{ order.status }} | <strong>User:</strong> {{ order.user_id }}</p>
+              <div class="items">
+                @for (item of order.items; track item.id) {
+                  <div class="item">
+                    <span>{{ item.title }}</span>
+                    <span>{{ item.price }} kr</span>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        }
+      </div>
+    }
+
+    <!-- PRENUMERANTER -->
+    @if (activeTab() === 'subscribers') {
+      <div class="tab-content">
+        @if (subscribers().length === 0) {
+          <p class="empty">{{ 'ADMIN.NO_SUBSCRIBERS' | translate }}</p>
+        } @else {
+          @for (sub of subscribers(); track sub.id) {
+            <div class="card">
+              <div class="card-header">
+                <div><strong>{{ sub.email }}</strong></div>
+                <div class="date">{{ sub.subscribed_at | date:'short' }}</div>
+              </div>
+              @if (sub.name) {
+                <p>{{ sub.name }}</p>
+              }
+              <p><strong>{{ 'ADMIN.ACTIVE' | translate }}:</strong> {{ sub.active ? '✓' : '✗' }}</p>
+            </div>
+          }
+        }
+      </div>
+    }
+
+    <!-- ANVÄNDARE -->
+    @if (activeTab() === 'users') {
+      <div class="tab-content">
+        @if (users().length === 0) {
+          <p class="empty">{{ 'ADMIN.NO_USERS' | translate }}</p>
+        } @else {
+          @for (user of users(); track user.id) {
+            <div class="card">
+              <div class="card-header">
+                <div><strong>{{ user.name }}</strong> &lt;{{ user.email }}&gt;</div>
+                <div class="date">{{ user.created_at | date:'short' }}</div>
+              </div>
+              <p><strong>ID:</strong> {{ user.id }}</p>
+              <div class="card-actions">
+                <label>
+                  {{ 'ADMIN.ROLE' | translate }}:
+                  <select [value]="user.role" (change)="changeRole(user, $any($event.target).value)">
+                    <option value="user">user</option>
+                    <option value="admin">admin</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+          }
+        }
+      </div>
+    }
+  }
+</section>

@@ -8,6 +8,7 @@
     "PAINTINGS": "Målningar",
     "ABOUT": "Om mig",
     "CONTACT": "Kontakt",
+    "ADMIN": "Admin",
     "LOGIN": "Logga in",
     "REGISTER": "Registrera"
   },
@@ -71,6 +72,22 @@
   "SUBJECT_TOO_SHORT": "Ämnet måste vara minst 2 tecken",
   "MESSAGE_TOO_SHORT": "Meddelandet måste vara minst 10 tecken"
 },
+
+"ADMIN": {
+  "TITLE": "Admin",
+  "MESSAGES": "Meddelanden",
+  "ORDERS": "Ordrar",
+  "SUBSCRIBERS": "Prenumeranter",
+  "USERS": "Användare",
+  "NO_MESSAGES": "Inga meddelanden",
+  "NO_ORDERS": "Inga ordrar",
+  "NO_SUBSCRIBERS": "Inga prenumeranter",
+  "NO_USERS": "Inga användare",
+  "MARK_READ": "Markera läst",
+  "ROLE": "Roll",
+  "ACTIVE": "Aktiv"
+},
+
 "SUBSCRIBE": {
   "TITLE": "Nyhetsbrev",
   "INTRO": "Få information om nya målningar och exklusiva erbjudanden.",

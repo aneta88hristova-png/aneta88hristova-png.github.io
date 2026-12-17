@@ -8,6 +8,9 @@
     <a routerLink="/">{{ 'NAV.HOME' | translate }}</a>
     <a routerLink="/paintings">{{ 'NAV.PAINTINGS' | translate }}</a>
     <a routerLink="/contact">{{ 'NAV.CONTACT' | translate }}</a>
+    @if (auth.isAdmin()) {
+      <a routerLink="/admin">{{ 'NAV.ADMIN' | translate }}</a>
+    }
 
     @if (auth.isLoggedIn()) {
       <a routerLink="/profile">{{ auth.currentUser()?.name }}</a>

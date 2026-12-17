@@ -70,7 +70,7 @@ router.post("/login", async (req, res) => {
 
   try {
     const result = await pool.query(
-      "SELECT id, email, name, password_hash FROM users WHERE email = $1",
+      "SELECT id, email, name, password_hash, role FROM users WHERE email = $1",
       [email],
     );
 
@@ -92,7 +92,12 @@ router.post("/login", async (req, res) => {
 
     res.json({
       token,
-      user: { id: user.id, email: user.email, name: user.name },
+      user: {
+        id: user.id,
+        email: user.email,
+        name: user.name,
+        role: user.role,
+      },
     });
   } catch (err) {
     console.error("Login error:", err);
@@ -104,7 +109,7 @@ router.post("/login", async (req, res) => {
 router.get("/me", requireAuth, async (req: AuthRequest, res) => {
   try {
     const result = await pool.query(
-      "SELECT id, email, name, created_at FROM users WHERE id = $1",
+      "SELECT id, email, name, role, created_at FROM users WHERE id = $1",
       [req.userId],
     );
     if (result.rows.length === 0) {
